@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>வன விவசாயம் – இயற்கை வேளாண் சேவைகள்</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600;700;900&family=Noto+Sans+Tamil:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gd:#1a3a1f;--gm:#2d6a34;--gl:#4e9a57;--gp:#e8f5ea;
+  --gold:#c8963a;--goldl:#f5e6c8;--earth:#6b4c2a;
+  --cream:#faf7f2;--white:#ffffff;
+  --td:#1a1a1a;--tm:#4a4a4a;--tl:#7a7a7a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Tamil',sans-serif;background:var(--cream);color:var(--td);overflow-x:hidden}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(26,58,31,0.97);
+  border-bottom:1px solid rgba(200,150,58,0.3);
+}
+.nav-logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.nav-logo-icon{width:44px;height:44px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.nav-logo-text{font-family:'Noto Serif Tamil',serif;color:#fff;font-size:1.15rem;line-height:1.1}
+.nav-logo-text span{font-size:.7rem;letter-spacing:2px;color:var(--gold);display:block;font-family:'Noto Sans Tamil',sans-serif;font-weight:500}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--gd);padding:.55rem 1.4rem;border-radius:50px;font-weight:600;font-size:.88rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(200,150,58,.4)}
+
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f2813 0%,#1a3a1f 50%,#2d6a34 100%);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;padding-top:80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1600&q=80');
+  background-size:cover;background-position:center;opacity:.2;
+}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:1200px;margin:0 auto;padding:0 3rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(200,150,58,.15);border:1px solid rgba(200,150,58,.4);
+  color:var(--gold);padding:.35rem 1rem;border-radius:50px;
+  font-size:.78rem;font-weight:600;letter-spacing:1.5px;margin-bottom:1.5rem;
+}
+.hero-title{font-family:'Noto Serif Tamil',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:900;color:#fff;line-height:1.2;margin-bottom:1.5rem}
+.hero-title em{color:var(--gold);font-style:normal}
+.hero-desc{font-size:1rem;color:rgba(255,255,255,.75);line-height:1.9;margin-bottom:2.5rem;max-width:480px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-p{background:var(--gold);color:var(--gd);padding:.8rem 2rem;border-radius:50px;font-weight:700;font-size:.95rem;text-decoration:none;transition:all .25s;display:inline-block}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(200,150,58,.5)}
+.btn-o{border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:.8rem 2rem;border-radius:50px;font-weight:500;font-size:.95rem;text-decoration:none;transition:all .25s;display:inline-block}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+
+.hero-visual{position:relative}
+.hero-img-main{border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);aspect-ratio:4/5;position:relative}
+.hero-img-main img{width:100%;height:100%;object-fit:cover}
+.hero-img-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(26,58,31,.9) 0%,transparent 50%);padding:1.5rem}
+.hero-stat strong{font-size:2rem;font-family:'Noto Serif Tamil',serif;color:var(--gold)}
+.hero-stat span{font-size:.85rem;color:rgba(255,255,255,.7);display:block}
+.hero-float{position:absolute;top:-20px;right:-20px;width:140px;height:140px;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4);border:3px solid #fff}
+.hero-float img{width:100%;height:100%;object-fit:cover}
+
+.stats-bar{background:var(--gd);padding:2.5rem 3rem}
+.stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat-item{border-right:1px solid rgba(255,255,255,.1)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Noto Serif Tamil',serif;font-size:2.2rem;font-weight:700;color:var(--gold)}
+.stat-label{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:.25rem}
+
+section{padding:5rem 3rem}
+.si{max-width:1200px;margin:0 auto}
+.stag{display:inline-block;background:var(--gp);color:var(--gm);padding:.35rem 1rem;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:1px;margin-bottom:1rem}
+.stitle{font-family:'Noto Serif Tamil',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:var(--gd);line-height:1.2;margin-bottom:1rem}
+.ssub{font-size:1rem;color:var(--tm);line-height:1.9;max-width:560px}
+
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-imgs{position:relative}
+.about-big{border-radius:16px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 20px 60px rgba(0,0,0,.12)}
+.about-big img{width:100%;height:100%;object-fit:cover}
+.about-sm{position:absolute;bottom:-2rem;right:-2rem;width:55%;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.15);border:4px solid #fff;aspect-ratio:4/3}
+.about-sm img{width:100%;height:100%;object-fit:cover}
+.about-badge{position:absolute;top:2rem;left:-1.5rem;background:var(--gold);color:#fff;width:80px;height:80px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Noto Serif Tamil',serif;box-shadow:0 8px 24px rgba(200,150,58,.4)}
+.about-badge strong{font-size:1.5rem;line-height:1}
+.about-badge span{font-size:.6rem;letter-spacing:1px}
+.about-feats{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.feat{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.25rem;background:var(--cream);border-radius:12px;border-left:3px solid var(--gl)}
+.feat-icon{width:40px;height:40px;background:var(--gp);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.feat-text strong{font-size:.92rem;font-weight:600;color:var(--gd);display:block}
+.feat-text p{font-size:.83rem;color:var(--tm);margin-top:.2rem;line-height:1.6}
+
+.services{background:var(--cream)}
+.srv-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;gap:2rem}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.srv-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s}
+.srv-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.srv-img{aspect-ratio:16/9;overflow:hidden;position:relative}
+.srv-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.srv-card:hover .srv-img img{transform:scale(1.05)}
+.srv-num{position:absolute;top:12px;left:12px;background:var(--gold);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.srv-body{padding:1.5rem}
+.srv-tag{font-size:.72rem;font-weight:600;color:var(--gl);letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem}
+.srv-title{font-family:'Noto Serif Tamil',serif;font-size:1.1rem;color:var(--gd);margin-bottom:.75rem;line-height:1.4}
+.srv-desc{font-size:.85rem;color:var(--tm);line-height:1.8}
+.srv-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:.75rem;color:var(--gm);font-size:.83rem;font-weight:600;text-decoration:none;transition:gap .2s}
+.srv-link:hover{gap:.7rem}
+
+.process{background:var(--gd)}
+.process .stitle{color:#fff}
+.process .ssub{color:rgba(255,255,255,.65)}
+.process .stag{background:rgba(200,150,58,.2);color:var(--gold)}
+.proc-hdr{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem;align-items:end}
+.proc-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative}
+.proc-line{position:absolute;top:28px;left:12.5%;right:12.5%;height:2px;background:rgba(255,255,255,.1)}
+.proc-fill{height:100%;width:70%;background:linear-gradient(90deg,var(--gold),var(--gl))}
+.proc-step{text-align:center;position:relative}
+.step-c{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.4rem}
+.step-c.on{border-color:var(--gold);background:rgba(200,150,58,.15)}
+.step-t{font-weight:600;color:#fff;font-size:.9rem;margin-bottom:.5rem}
+.step-d{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.6}
+
+.gallery{background:var(--cream)}
+.gal-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px;margin-top:3rem;border-radius:16px;overflow:hidden}
+.gal-item{overflow:hidden;position:relative;cursor:pointer}
+.gal-item:first-child{grid-row:1/3}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal-item:hover img{transform:scale(1.07)}
+.gal-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,58,31,.6) 0%,transparent 50%);opacity:0;transition:opacity .3s}
+.gal-item:hover .gal-ov{opacity:1}
+.gal-lbl{position:absolute;bottom:12px;left:16px;color:#fff;font-size:.82rem;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.gal-item:hover .gal-lbl{opacity:1;transform:translateY(0)}
+
+.testimonials{background:#fff}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.test-card{background:var(--cream);border-radius:16px;padding:1.75rem;border:1px solid rgba(0,0,0,.06);transition:transform .3s}
+.test-card:hover{transform:translateY(-4px)}
+.test-stars{color:var(--gold);font-size:1rem;margin-bottom:.75rem}
+.test-text{font-size:.88rem;color:var(--tm);line-height:1.9;margin-bottom:1.25rem;font-style:italic}
+.test-auth{display:flex;align-items:center;gap:.75rem}
+.auth-av{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--gp)}
+.auth-av img{width:100%;height:100%;object-fit:cover}
+.auth-name{font-weight:600;font-size:.88rem;color:var(--gd)}
+.auth-loc{font-size:.75rem;color:var(--tl)}
+
+.cta-sec{background:linear-gradient(135deg,var(--gd) 0%,var(--gm) 100%);position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1200&q=60');background-size:cover;background-position:center;opacity:.1}
+.cta-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;max-width:1200px;margin:0 auto}
+.cta-title{font-family:'Noto Serif Tamil',serif;font-size:clamp(1.6rem,2.5vw,2.3rem);color:#fff;font-weight:700;line-height:1.3}
+.cta-title em{color:var(--gold);font-style:normal}
+.cta-sub{color:rgba(255,255,255,.7);margin-top:.75rem;font-size:.95rem;line-height:1.7}
+.cta-phone{color:var(--gold);font-family:'Noto Serif Tamil',serif;font-size:1.5rem;font-weight:700}
+.cta-phone span{color:rgba(255,255,255,.6);font-size:.8rem;font-family:'Noto Sans Tamil',sans-serif;display:block;font-weight:400}
+
+footer{background:#0d1f10;padding:4rem 3rem 2rem;color:rgba(255,255,255,.6)}
+.footer-in{max-width:1200px;margin:0 auto}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.fb-name{font-family:'Noto Serif Tamil',serif;color:#fff;font-size:1.3rem;margin-bottom:.5rem}
+.fb-desc{font-size:.86rem;line-height:1.8;margin-bottom:1.5rem}
+.socials{display:flex;gap:.75rem}
+.soc{width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:.85rem;text-decoration:none;transition:background .2s}
+.soc:hover{background:var(--gm);color:#fff}
+.fc h4{color:#fff;font-size:.88rem;font-weight:600;margin-bottom:1rem}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.fc ul a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.83rem;transition:color .2s}
+.fc ul a:hover{color:var(--gold)}
+.fb{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp .8s ease both}
+.hero-content>*:nth-child(1){animation-delay:.1s}
+.hero-content>*:nth-child(2){animation-delay:.3s}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  section{padding:3.5rem 1.5rem}
+  .hero-content{grid-template-columns:1fr;padding:0 1.5rem}
+  .hero-visual{display:none}
+  .stats-bar{padding:2rem 1.5rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.proc-hdr{grid-template-columns:1fr;gap:2rem}
+  .about-sm{display:none}
+  .srv-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal-item:first-child{grid-row:auto;grid-column:1/3}
+  .test-grid{grid-template-columns:1fr}
+  .cta-in{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr}
+  .proc-steps{grid-template-columns:1fr 1fr}
+  .proc-line{display:none}
+  .srv-header{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🌿</div>
+    <div class="nav-logo-text">
+      வன விவசாயம்
+      <span>இயற்கை வேளாண் சேவைகள்</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">எங்களைப் பற்றி</a></li>
+    <li><a href="#services">சேவைகள்</a></li>
+    <li><a href="#process">எப்படி செயல்படுகிறோம்</a></li>
+    <li><a href="#gallery">பண்ணை படங்கள்</a></li>
+    <li><a href="#contact">தொடர்பு கொள்ள</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">இலவச ஆலோசனை பெறுங்கள்</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">🌾 தமிழ்நாட்டின் நம்பகமான வேளாண் ஆலோசகர்கள்</div>
+      <h1 class="hero-title">
+        புத்திசாலித்தனமாக விவசாயம் செய்யுங்கள்,<br>
+        ஒவ்வொரு பருவமும் <em>சிறப்பான அறுவடை</em> பெறுங்கள்
+      </h1>
+      <p class="hero-desc">
+        பாரம்பரிய விவசாய அறிவையும் நவீன வேளாண் அறிவியலையும் இணைத்து தமிழ்நாட்டு விவசாயிகளுக்கு அதிக விளைச்சல், குறைந்த செலவு மற்றும் நிலையான விவசாயம் ஆகியவற்றை அடைய உதவுகிறோம்.
+      </p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-p">எங்கள் சேவைகளை காணுங்கள்</a>
+        <a href="#process" class="btn-o">எப்படி செயல்படுகிறோம்</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-main">
+        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=700&q=80" alt="தமிழ்நாட்டில் நெல் வயல்">
+        <div class="hero-img-overlay">
+          <div class="hero-stat">
+            <strong>2,400+</strong>
+            <span>விவசாயக் குடும்பங்கள் மாற்றமடைந்தன</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-float">
+        <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=300&q=80" alt="ஆரோக்கியமான பயிர்">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">2,400+</div>
+      <div class="stat-label">விவசாயிகளுக்கு சேவை</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18</div>
+      <div class="stat-label">மாவட்டங்களில் சேவை</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">40%</div>
+      <div class="stat-label">சராசரி விளைச்சல் அதிகரிப்பு</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12 ஆண்டு</div>
+      <div class="stat-label">களப் பட்டறிவு</div>
+    </div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="si">
+    <div class="about-grid">
+      <div class="about-imgs">
+        <div class="about-big">
+          <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=700&q=80" alt="விவசாயி பயிரை ஆய்வு செய்கிறார்">
+        </div>
+        <div class="about-sm">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=80" alt="விடியல் நேரத்தில் வயல்">
+        </div>
+        <div class="about-badge">
+          <strong>12</strong>
+          <span>ஆண்டுகள்</span>
+        </div>
+      </div>
+      <div style="padding-left:1rem">
+        <span class="stag">நாங்கள் யார்</span>
+        <h2 class="stitle">மண்ணில் வேரூன்றி,<br>ஒவ்வொரு அறுவடையிலும் உயர்கிறோம்</h2>
+        <p class="ssub">
+          வன விவசாயம் ஒரு எளிய நம்பிக்கையில் பிறந்தது — ஒவ்வொரு விவசாயியும் நிபுணர் அறிவை பெற தகுதியுடையவர். மதுரையில் சிறிய வேளாண் வல்லுனர் குழுவாக தொடங்கி, தமிழ்நாட்டின் மிகவும் நம்பகமான வேளாண் ஆலோசனை சேவையாக வளர்ந்துள்ளோம்.
+        </p>
+        <div class="about-feats">
+          <div class="feat">
+            <div class="feat-icon">🧪</div>
+            <div class="feat-text">
+              <strong>மண் ஆரோக்கிய பரிசோதனை</strong>
+              <p>உங்கள் நிலத்திற்கு ஏற்ற தனிப்பட்ட ஊட்டச்சத்து திட்டங்களுடன் ஆய்வக சோதனை அறிக்கைகள்.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">🌦️</div>
+            <div class="feat-text">
+              <strong>காலநிலை புத்திசாலி திட்டமிடல்</strong>
+              <p>உள்ளூர் மழை அளவுகளுடன் இணைந்த பருவாந்திர பயிர் நேர அட்டவணைகள்.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">🤝</div>
+            <div class="feat-text">
+              <strong>நேரடி சந்தை இணைப்பு</strong>
+              <p>வாங்குபவர்கள், ஏற்றுமதியாளர்கள் மற்றும் நேரடி வர்த்தக கூட்டுறவுகளுடன் தொடர்பு கொள்கிறோம்.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="si">
+    <div class="srv-header">
+      <div>
+        <span class="stag">நாங்கள் செய்வது</span>
+        <h2 class="stitle">பண்ணையிலிருந்து சந்தை வரை<br>முழுமையான தீர்வுகள்</h2>
+      </div>
+      <p class="ssub" style="max-width:320px">விதை தேர்விலிருந்து அறுவடை விற்பனை வரை, ஒவ்வொரு அடியிலும் உங்களுடன் இருக்கிறோம்.</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="மண் பரிசோதனை">
+          <div class="srv-num">01</div>
+        </div>
+        <div class="srv-body">
+          <div class="srv-tag">அடித்தளம்</div>
+          <h3 class="srv-title">மண் பரிசோதனை மற்றும் வளம் மேலாண்மை</h3>
+          <p class="srv-desc">உங்கள் மண்ணின் pH, நைட்ரஜன், பாஸ்பரஸ் மற்றும் நுண்ணூட்டச்சத்து அளவுகளின் விரிவான ஆய்வக பகுப்பாய்வு. செலவைக் குறைக்கும் மற்றும் உற்பத்தியை அதிகரிக்கும் தனிப்பட்ட உர திட்டம்.</p>
+          <a href="#contact" class="srv-link">பரிசோதனை பதிவு செய்யுங்கள் →</a>
+        </div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=600&q=80" alt="பயிர் ஆலோசனை">
+          <div class="srv-num">02</div>
+        </div>
+        <div class="srv-body">
+          <div class="srv-tag">வளர்ச்சி</div>
+          <h3 class="srv-title">பயிர் ஆலோசனை மற்றும் பூச்சி மேலாண்மை</h3>
+          <p class="srv-desc">சான்றிதழ் பெற்ற வேளாண் வல்லுனர்களால் வாராந்திர வயல் வருகைகள் — பூச்சிகள், நோய்கள் மற்றும் ஊட்டச்சத்து குறைபாடுகளை ஆரம்பத்திலேயே கண்டறிந்து பயிரை காப்பாற்றுகிறோம்.</p>
+          <a href="#contact" class="srv-link">மேலும் அறிக →</a>
+        </div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=600&q=80" alt="நீர்ப்பாசன அமைப்பு">
+          <div class="srv-num">03</div>
+        </div>
+        <div class="srv-body">
+          <div class="srv-tag">நீர்</div>
+          <h3 class="srv-title">சொட்டு மற்றும் தெளிப்பு பாசன அமைப்பு</h3>
+          <p class="srv-desc">தண்ணீர் பயன்பாட்டை 60% வரை குறைக்கும் நீர் திறன் வாய்ந்த பாசன அமைப்புகளை வடிவமைத்து நிறுவுகிறோம் — வேர்களுக்கு தேவையான இடத்தில் ஈரப்பதம் கொடுக்கிறோம்.</p>
+          <a href="#contact" class="srv-link">மதிப்பீடு பெறுங்கள் →</a>
+        </div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&q=80" alt="இயற்கை விவசாயம்">
+          <div class="srv-num">04</div>
+        </div>
+        <div class="srv-body">
+          <div class="srv-tag">இயற்கை</div>
+          <h3 class="srv-title">இயற்கை மற்றும் கரிம சான்றிதழ்</h3>
+          <p class="srv-desc">எங்கள் படிப்படியான வழிகாட்டலுடன் உங்கள் பண்ணையை சான்றிதழ் பெற்ற கரிம நடைமுறைகளுக்கு மாற்றுங்கள். உள்நாட்டு மற்றும் ஏற்றுமதி சந்தைகளில் பிரீமியம் விலைகளை பெறுங்கள்.</p>
+          <a href="#contact" class="srv-link">மாற்றத்தை தொடங்குங்கள் →</a>
+        </div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80" alt="வேளாண் தொழில்நுட்பம்">
+          <div class="srv-num">05</div>
+        </div>
+        <div class="srv-body">
+          <div class="srv-tag">தொழில்நுட்பம்</div>
+          <h3 class="srv-title">டிரோன் சர்வே மற்றும் துல்லிய விவசாயம்</h3>
+          <p class="srv-desc">உங்கள் முழு பண்ணையிலும் பயிர் ஆரோக்கியத்தை புரிந்துகொள்ள டிரோன் அடிப்படையிலான NDVI மேப்பிங் பயன்படுத்துங்கள். துல்லியமான உள்ளீட்டு பயன்பாடு 30% வரை சேமிக்கிறது.</p>
+          <a href="#contact" class="srv-link">தொழில்நுட்பம் ஆராயுங்கள் →</a>
+        </div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=80" alt="சந்தை இணைப்பு">
+          <div class="srv-num">06</div>
+        </div>
+        <div class="srv-body">
+          <div class="srv-tag">சந்தை</div>
+          <h3 class="srv-title">அறுவடைக்கு பின் மற்றும் சந்தை இணைப்பு</h3>
+          <p class="srv-desc">குளிர் சேமிப்பு வழிகாட்டலிலிருந்து நேரடி வாங்குபவர் இணைப்புகள் வரை, உங்கள் விளைச்சல் சரியான நேரத்தில் சரியான சந்தையை அடைவதை உறுதி செய்கிறோம்.</p>
+          <a href="#contact" class="srv-link">இப்போதே இணையுங்கள் →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="si">
+    <div class="proc-hdr">
+      <div>
+        <span class="stag">எங்கள் அணுகுமுறை</span>
+        <h2 class="stitle">சிறந்த பண்ணைக்கு<br>எளிய படிகள்</h2>
+      </div>
+      <p class="ssub">
+        நிபுணர் வேளாண் ஆதரவை அணுகுவதை எளிதாக்குகிறோம். எங்கள் நிரூபிக்கப்பட்ட நான்கு படி செயல்முறை தமிழ்நாடு முழுவதும் ஆயிரக்கணக்கான பண்ணைகளை மாற்றியுள்ளது.
+      </p>
+    </div>
+    <div class="proc-steps">
+      <div class="proc-line"><div class="proc-fill"></div></div>
+      <div class="proc-step">
+        <div class="step-c on">📋</div>
+        <div class="step-t">இலவச ஆலோசனை</div>
+        <p class="step-d">அழைக்கவும் அல்லது வருகை தாருங்கள். உங்கள் நிலம், பயிர்கள் மற்றும் சவால்களைப் பற்றி கூறுங்கள். கட்டணம் இல்லை.</p>
+      </div>
+      <div class="proc-step">
+        <div class="step-c on">🔬</div>
+        <div class="step-t">பண்ணை நோயறிதல்</div>
+        <p class="step-d">எங்கள் வல்லுனர் உங்கள் பண்ணையை பார்வையிட்டு மண் மாதிரிகளை சேகரித்து தற்போதைய நடைமுறைகளை மதிப்பிடுகிறார்.</p>
+      </div>
+      <div class="proc-step">
+        <div class="step-c on">📊</div>
+        <div class="step-t">தனிப்பட்ட திட்டம்</div>
+        <p class="step-d">பயிர்கள், உள்ளீடுகள், பாசனம் மற்றும் சந்தைப்படுத்தலை உள்ளடக்கிய தமிழில் தெளிவான, நடைமுறை திட்டத்தை வழங்குகிறோம்.</p>
+      </div>
+      <div class="proc-step">
+        <div class="step-c">🌾</div>
+        <div class="step-t">தொடர் ஆதரவு</div>
+        <p class="step-d">மாதாந்திர சோதனைகள், வாட்ஸ்அப் புதுப்பிப்புகள் மற்றும் ஆண்டு முழுவதும் பருவகால வழிகாட்டல்.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="si">
+    <span class="stag">பண்ணை கதைகள்</span>
+    <h2 class="stitle">நாங்கள் மாற்றிய வயல்கள்</h2>
+    <div class="gal-grid">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80" alt="விடியல் நேரத்தில் நெல் வயல்">
+        <div class="gal-ov"></div>
+        <div class="gal-lbl">நெல் சாகுபடி — தஞ்சாவூர்</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&q=80" alt="மலர் சாகுபடி">
+        <div class="gal-ov"></div>
+        <div class="gal-lbl">மேரிகோல்ட் சாகுபடி</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=500&q=80" alt="மாந்தோப்பு">
+        <div class="gal-ov"></div>
+        <div class="gal-lbl">மாம்பழத் தோட்டங்கள்</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=500&q=80" alt="காய்கறி சாகுபடி">
+        <div class="gal-ov"></div>
+        <div class="gal-lbl">காய்கறி தோட்டங்கள் — திண்டுக்கல்</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=500&q=80" alt="பாசன அமைப்பு">
+        <div class="gal-ov"></div>
+        <div class="gal-lbl">சொட்டு பாசன நிறுவல்</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="si">
+    <div style="text-align:center;max-width:600px;margin:0 auto 3rem">
+      <span class="stag">விவசாயிகளின் குரல்கள்</span>
+      <h2 class="stitle">எங்கள் விவசாயிகள் சொல்வது</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"வன விவசாயத்திற்கு முன்பு என் நெல் விளைச்சல் ஏக்கருக்கு வெறும் 18 மூட்டைகள்தான். அவர்களின் மண் பரிசோதனை மற்றும் வழிகாட்டலுக்கு பிறகு, இப்போது 28 மூட்டைகள் அறுவடை செய்கிறேன். என் குடும்பத்தின் வாழ்க்கையே மாறிவிட்டது."</p>
+        <div class="test-auth">
+          <div class="auth-av"><img src="https://images.unsplash.com/photo-1540569014015-19a7be504e3a?w=100&q=80" alt="முருகேசன்"></div>
+          <div>
+            <div class="auth-name">முருகேசன் ராஜன்</div>
+            <div class="auth-loc">தஞ்சாவூர், தமிழ்நாடு</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"அவர்களின் சொட்டு பாசன குழு வெறும் 3 நாட்களில் அமைப்பை நிறுவியது. என் தண்ணீர் பில் பாதியாக குறைந்தது, வாழைப்பழ பயிர் முன்னெப்போதும் இல்லாத ஆரோக்கியத்துடன் உள்ளது. ஒவ்வொரு விவசாயிக்கும் பரிந்துரைக்கிறேன்."</p>
+        <div class="test-auth">
+          <div class="auth-av"><img src="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=100&q=80" alt="லட்சுமி"></div>
+          <div>
+            <div class="auth-name">லட்சுமி தேவி</div>
+            <div class="auth-loc">திருச்சி மாவட்டம்</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"கரிம சான்றிதழ் பெறுவது சாத்தியமற்றதாக தோன்றியது. வன விவசாயம் ஒவ்வொரு படியிலும் வழிகாட்டியது, இப்போது ஏற்றுமதி வாங்குபவர்களிடம் இரண்டு மடங்கு விலையில் மஞ்சள் விற்கிறேன். உண்மையிலேயே வாழ்க்கையை மாற்றும் ஆதரவு."</p>
+        <div class="test-auth">
+          <div class="auth-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="செல்வம்"></div>
+          <div>
+            <div class="auth-name">செல்வம் கிருஷ்ணன்</div>
+            <div class="auth-loc">ஈரோடு, தமிழ்நாடு</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec" id="contact">
+  <div class="si">
+    <div class="cta-in">
+      <div>
+        <h2 class="cta-title">உங்கள் பண்ணையின் <em>எதிர்காலத்தை</em><br>மாற்ற தயாரா?</h2>
+        <p class="cta-sub">இன்றே எங்கள் வேளாண் வல்லுனர்களிடம் பேசுங்கள் — இலவச ஆலோசனை, அழுத்தம் இல்லை. தமிழ்நாட்டின் அனைத்து 18 மாவட்டங்களிலும் சேவை.</p>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="tel:+919876543210" class="btn-p">📞 இப்போதே அழைக்கவும்</a>
+          <a href="https://wa.me/919876543210" class="btn-o">💬 வாட்ஸ்அப்</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.75rem">
+        <div class="cta-phone">
+          <span>எங்கள் வேளாண் உதவி எண்</span>
+          +91 98765 43210
+        </div>
+        <div style="color:rgba(255,255,255,.5);font-size:.85rem;line-height:1.8">
+          📍 12, வேளாண் மையம், அண்ணா நகர்<br>
+          மதுரை – 625 020, தமிழ்நாடு<br><br>
+          ⏰ திங்கள் – சனி: காலை 8 மணி – மாலை 6 மணி
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-in">
+    <div class="ft">
+      <div>
+        <div class="fb-name">🌿 வன விவசாயம்</div>
+        <p class="fb-desc">2012 முதல் அறிவு, தொழில்நுட்பம் மற்றும் சந்தை அணுகலுடன் தமிழ்நாட்டு விவசாயிகளை வலுப்படுத்துகிறோம். மண்ணில் வேரூன்றி, நிலையான எதிர்காலை நோக்கி வளர்கிறோம்.</p>
+        <div class="socials">
+          <a href="#" class="soc">f</a>
+          <a href="#" class="soc">in</a>
+          <a href="#" class="soc">yt</a>
+          <a href="#" class="soc">tw</a>
+        </div>
+      </div>
+      <div class="fc">
+        <h4>சேவைகள்</h4>
+        <ul>
+          <li><a href="#">மண் பரிசோதனை</a></li>
+          <li><a href="#">பயிர் ஆலோசனை</a></li>
+          <li><a href="#">பாசன நிறுவல்</a></li>
+          <li><a href="#">கரிம விவசாயம்</a></li>
+          <li><a href="#">துல்லிய விவசாயம்</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>வளங்கள்</h4>
+        <ul>
+          <li><a href="#">விவசாயி வலைப்பூ</a></li>
+          <li><a href="#">வீடியோ வழிகாட்டி</a></li>
+          <li><a href="#">பருவகால அட்டவணை</a></li>
+          <li><a href="#">அரசு திட்டங்கள்</a></li>
+          <li><a href="#">அடிக்கடி கேட்கப்படும் கேள்விகள்</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>நிறுவனம்</h4>
+        <ul>
+          <li><a href="#">எங்களைப் பற்றி</a></li>
+          <li><a href="#">எங்கள் குழு</a></li>
+          <li><a href="#">வேலைவாய்ப்பு</a></li>
+          <li><a href="#">ஊடகம்</a></li>
+          <li><a href="#">தொடர்பு கொள்ள</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© 2025 வன விவசாயம் வேளாண் சேவைகள். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</span>
+      <span>தமிழ்நாட்டு விவசாயிகளுக்காக 🌿 உடன் செய்யப்பட்டது</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
